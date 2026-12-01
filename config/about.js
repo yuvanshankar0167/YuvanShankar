@@ -8,7 +8,7 @@ export default {
   layout: { left: '0.85fr', middle: '1.35fr', right: '0.9fr', gap: 'clamp(2rem, 4.5vw, 4.25rem)' },
   profile: {
     enabled: true,
-    src: 'assets/images/image.jpeg',
+    src: 'assets/images/Profile.jpeg',
     alt: 'Portrait of Yuvan Shankar',
     height: 'clamp(300px, 46vh, 480px)',
     position: 'center 18%',
