@@ -8,7 +8,7 @@ export default {
   layout: { left: '0.85fr', middle: '1.35fr', right: '0.9fr', gap: 'clamp(2rem, 4.5vw, 4.25rem)' },
   profile: {
     enabled: true,
-    src: 'assets/images/image.jpeg',
+    src: 'assets/images/Profile.jpeg',
     alt: 'Portrait of Yuvan Shankar',
     height: 'clamp(300px, 46vh, 480px)',
     position: 'center 18%',
@@ -36,10 +36,10 @@ export default {
   introduction: {
     enabled: true,
     title: text('I’m Yuvan Shankar.', { ...heading, fontSize: 'clamp(2.2rem, 4vw, 3.6rem)', color: '#ffffff' }),
-    subtitle: text('3D Artist · Hard-Surface & Vehicle Modeling', { fontSize: '1.2rem', lineHeight: 1.45, color: '#e4e7ec' }),
+    subtitle: text('3D Artist · Hard-Surface & Environment-ARTIST', { fontSize: '1.2rem', lineHeight: 1.45, color: '#e4e7ec' }),
     paragraphStyle: text('', { color: '#eceef2', lineHeight: 1.85 }),
     paragraphs: [
-      'I am a 3D artist focused on hard-surface modeling, vehicles, and game-ready mechanical assets. My work centers on clean silhouette reads, accurate real-world proportions, and quad-based hard-surface construction.',
+      'I am a 3D artist focused on hard-surface modeling, Environment, and game-ready mechanical assets. My work centers on clean silhouette reads, accurate real-world proportions, and quad-based hard-surface construction.',
       'Across automotive coupes, open-wheel motorsport racers, custom builds, and mechanical chassis assemblies, I model in Autodesk Maya and Blender and texture with PBR workflows in Adobe Substance 3D Painter for real-time engine pipelines.',
       { ...text('Available for Junior 3D Artist, Hard-Surface, Vehicle, and Prop Artist roles.', { color: '#ffffff', fontWeight: 500 }), enabled: true },
     ],

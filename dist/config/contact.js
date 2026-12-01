@@ -6,7 +6,7 @@ export default {
   surface: surface({ background: ['#2f3136'] }),
   eyebrow: text('03 / CONTACT', { ...label, color: '#d4d7dd' }),
   title: text('Let’s work\ntogether.', { ...heading, fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)', color: '#ffffff' }),
-  description: text('Reach out for 3D hard-surface, vehicle, prop, or game asset collaboration and studio opportunities.', { color: '#e4e7ec', fontSize: '1.05rem' }),
+  description: text('Reach out for 3D hard-surface, Environment-Asset, prop, or game asset collaboration and studio opportunities.', { color: '#e4e7ec', fontSize: '1.05rem' }),
   email: { ...text('yuvanshankar0167@gmail.com', { fontSize: 'clamp(1.15rem, 1.8vw, 1.55rem)', color: '#ffffff' }), address: 'yuvanshankar0167@gmail.com' },
   artstation: { enabled: true, label: text('artstation.com/yuvan_shankar_v', { fontSize: '0.98rem', color: '#e4e7ec' }), href: 'https://www.artstation.com/yuvan_shankar_v' },
   form: {
