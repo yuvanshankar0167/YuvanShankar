@@ -1,0 +1,52 @@
+import { text, label } from './helpers.js';
+
+export default {
+  enabled: true,
+  metadata: {
+    title: 'Yuvan Shankar — 3D Artist',
+    description: '3D Artist specializing in hard-surface modeling, vehicles, and game-ready assets.',
+    language: 'en',
+  },
+  theme: {
+    fontFamily: '"Space Grotesk", sans-serif',
+    fonts: [{ enabled: true, family: 'Space Grotesk', src: 'assets/fonts/space-grotesk-latin.woff2', weight: '300 700', style: 'normal' }],
+    textColor: '#ffffff',
+    mutedColor: '#d4d7dd',
+    accentColor: '#ffffff',
+    backgroundColor: '#2f3136',
+    borderColor: '#ffffff24',
+    focusColor: '#ffffff',
+    maxWidth: '1440px',
+    pagePadding: 'clamp(1.25rem, 4.5vw, 4.5rem)',
+    sectionPadding: 'clamp(3.75rem, 7vw, 6.5rem)',
+    smoothScroll: true,
+    motion: { enabled: true, duration: 280 },
+  },
+  accessibility: { skipLink: text('Skip to content') },
+  navigation: {
+    enabled: true,
+    height: 78,
+    background: '#27292d',
+    opacity: 0.94,
+    blur: 14,
+    border: { enabled: true, color: '#ffffff20', width: 1 },
+    gap: 'clamp(1.1rem, 2.8vw, 2.5rem)',
+    links: [
+      { enabled: true, target: 'projects', label: text('Work', { fontSize: '0.9rem', fontWeight: 500, color: '#ffffff' }) },
+      { enabled: true, target: 'about', label: text('About', { fontSize: '0.9rem', fontWeight: 500, color: '#ffffff' }) },
+      { enabled: true, target: 'contact', label: text('Contact', { fontSize: '0.9rem', fontWeight: 500, color: '#ffffff' }) },
+    ],
+    name: { ...text('YUVAN SHANKAR', { fontWeight: 600, letterSpacing: '0.16em', fontSize: '0.92rem', color: '#ffffff' }), href: 'index.html' },
+    mark: { enabled: true, text: 'YS', color: '#ffffff', size: 20 },
+  },
+  footer: {
+    enabled: true,
+    background: ['#26282c'],
+    backgroundAngle: 90,
+    padding: '1.75rem',
+    border: { enabled: true, color: '#ffffff20', width: 1 },
+    copyright: text('© {year} Yuvan Shankar. All rights reserved.', { fontSize: '0.875rem', color: '#d4d7dd' }),
+    note: text('3D Hard-Surface & Vehicle Modeling Portfolio', { fontSize: '0.875rem', color: '#d4d7dd' }),
+    backToTop: { ...text('Back to top', { ...label, color: '#ffffff' }), enabled: true },
+  },
+};

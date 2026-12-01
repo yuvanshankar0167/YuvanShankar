@@ -1,0 +1,7 @@
+YUVAN SHANKAR — 3D ARTIST (HARD-SURFACE & VEHICLE MODELING)
+
+Email: yuvanshankar0167@gmail.com
+ArtStation: https://www.artstation.com/yuvan_shankar_v
+
+Replace this file with your final resume PDF in dist/assets/documents/,
+then set resume.enabled: true and update resume.href in dist/config/about.js.
