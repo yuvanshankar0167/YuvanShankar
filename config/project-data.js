@@ -1,4 +1,4 @@
-import { text } from './helpers.js';
+import { text } from './helpers.js?v=5';
 
 // Every project follows the sequence:
 // 1) Sketchfab 3D Embed / Link   2) Studio Renders (Hero + 2-column gallery with Lightbox)   3) Description & Breakdown

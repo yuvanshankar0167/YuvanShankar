@@ -1,8 +1,8 @@
-import projects from '../config/projects.js?v=4';
-import data from '../config/project-data.js?v=4';
-import contact from '../config/contact.js?v=4';
-import { prepareImage } from './media-loading.js?v=4';
-import { el, on, css, type, words, paint, iconList, icon, buttonStyle, gradient } from './ui.js?v=4';
+import projects from '../config/projects.js?v=5';
+import data from '../config/project-data.js?v=5';
+import contact from '../config/contact.js?v=5';
+import { prepareImage } from './media-loading.js?v=5';
+import { el, on, css, type, words, paint, iconList, icon, buttonStyle, gradient } from './ui.js?v=5';
 
 const mergeText = (base, item) => typeof item === 'string' ? { ...base, text: item } : { ...base, ...item };
 

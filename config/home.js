@@ -1,4 +1,4 @@
-import { text, surface, label } from './helpers.js';
+import { text, surface, label } from './helpers.js?v=5';
 
 export default {
   enabled: true,

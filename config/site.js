@@ -1,4 +1,4 @@
-import { text, label } from './helpers.js';
+import { text, label } from './helpers.js?v=5';
 
 export default {
   enabled: true,

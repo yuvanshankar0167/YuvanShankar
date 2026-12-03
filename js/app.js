@@ -1,12 +1,12 @@
-import site from '../config/site.js?v=4';
-import home from '../config/home.js?v=4';
-import about from '../config/about.js?v=4';
-import projects from '../config/projects.js?v=4';
-import contact from '../config/contact.js?v=4';
-import { el, on, css, words, paint, iconList, gradient, observeReveals } from './ui.js?v=4';
+import site from '../config/site.js?v=5';
+import home from '../config/home.js?v=5';
+import about from '../config/about.js?v=5';
+import projects from '../config/projects.js?v=5';
+import contact from '../config/contact.js?v=5';
+import { el, on, css, words, paint, iconList, gradient, observeReveals } from './ui.js?v=5';
 
 const app = document.querySelector('#app');
-const isProject = location.pathname.endsWith('project.html');
+const isProject = /(?:^|\/)project(?:\.html)?$/i.test(location.pathname);
 const theme = site.theme;
 
 document.documentElement.lang = site.metadata.language;
@@ -43,11 +43,11 @@ if (site.enabled !== false) {
   main.id = 'main';
   main.tabIndex = -1;
   if (isProject) {
-    const { renderProject } = await import('./project-page.js?v=4');
+    const { renderProject } = await import('./project-page.js?v=5');
     await renderProject(main, site);
   } else {
     if (on(home)) renderHome(main);
-    const { renderProjects, renderAbout, renderContact } = await import('./sections.js?v=4');
+    const { renderProjects, renderAbout, renderContact } = await import('./sections.js?v=5');
     renderProjects(main);
     renderAbout(main, about);
     renderContact(main);

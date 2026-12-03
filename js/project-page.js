@@ -1,8 +1,8 @@
-import defaults from '../config/project-page.js?v=4';
-import projects from '../config/project-data.js?v=4';
-import { el, on, words, paint, css, gradient, icon } from './ui.js?v=4';
-import { prepareImage } from './media-loading.js?v=4';
-import { renderMarmoset, renderSketchfab, renderVideo } from './media.js?v=4';
+import defaults from '../config/project-page.js?v=5';
+import projects from '../config/project-data.js?v=5';
+import { el, on, words, paint, css, gradient, icon } from './ui.js?v=5';
+import { prepareImage } from './media-loading.js?v=5';
+import { renderMarmoset, renderSketchfab, renderVideo } from './media.js?v=5';
 
 export function merge(base, overrides = {}) {
   const result = { ...base };

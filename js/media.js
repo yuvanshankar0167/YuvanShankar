@@ -1,6 +1,6 @@
-import { el, css, words, on, buttonStyle, icon } from './ui.js?v=4';
-import { nearViewport, prepareImage, saveBandwidth } from './media-loading.js?v=4';
-import site from '../config/site.js?v=4';
+import { el, css, words, on, buttonStyle, icon } from './ui.js?v=5';
+import { nearViewport, prepareImage, saveBandwidth } from './media-loading.js?v=5';
+import site from '../config/site.js?v=5';
 
 export function youtubeId(value) {
   if (/^[a-zA-Z0-9_-]{11}$/.test(value || '')) return value;
@@ -252,7 +252,6 @@ export function renderVideo(parent, item, c) {
       sourceNodes.push(s);
     }
 
-    // Automatic fallback to YouTube embed if local video files fail to load
     const fallbackYtId = youtubeId(item.externalUrl);
     if (fallbackYtId && sourceNodes.length) {
       sourceNodes[sourceNodes.length - 1].addEventListener('error', () => {

@@ -1,4 +1,4 @@
-import { prepareImage } from './media-loading.js';
+import { prepareImage } from './media-loading.js?v=5';
 
 export const on = value => value != null && value.enabled !== false;
 

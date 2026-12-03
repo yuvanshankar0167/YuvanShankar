@@ -1,4 +1,4 @@
-import settings from '../config/performance.js';
+import settings from '../config/performance.js?v=5';
 
 export function prepareImage(image, src, { hero = false } = {}) {
   if (settings.enabled !== false) {
