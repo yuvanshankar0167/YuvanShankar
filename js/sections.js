@@ -1,8 +1,8 @@
-import projects from '../config/projects.js';
-import data from '../config/project-data.js';
-import contact from '../config/contact.js';
-import { prepareImage } from './media-loading.js';
-import { el, on, css, type, words, paint, iconList, icon, buttonStyle, gradient } from './ui.js';
+import projects from '../config/projects.js?v=4';
+import data from '../config/project-data.js?v=4';
+import contact from '../config/contact.js?v=4';
+import { prepareImage } from './media-loading.js?v=4';
+import { el, on, css, type, words, paint, iconList, icon, buttonStyle, gradient } from './ui.js?v=4';
 
 const mergeText = (base, item) => typeof item === 'string' ? { ...base, text: item } : { ...base, ...item };
 
@@ -101,6 +101,10 @@ export function renderProjects(main) {
   words(c.description, 'p', heading);
 
   const selected = new Set();
+  const initialCategory = new URLSearchParams(location.search).get('category');
+  if (initialCategory && c.filter?.categories?.some(cat => on(cat) && cat.id === initialCategory)) {
+    selected.add(initialCategory);
+  }
   const available = data.filter(on);
   let inputs = [];
   const countNodes = [];
@@ -129,7 +133,7 @@ export function renderProjects(main) {
       const btn = el('button', 'filter-pill', pillsWrap);
       btn.type = 'button';
       btn.dataset.category = category.id;
-      btn.setAttribute('aria-pressed', category.id === 'all' ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', String(category.id === 'all' ? selected.size === 0 : selected.has(category.id)));
       words(category.label, 'span', btn);
       btn.addEventListener('click', () => {
         // Single-select tab behavior: highlight only one active category tab at a time

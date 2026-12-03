@@ -4,7 +4,7 @@ export default {
   enabled: true,
   metadata: {
     title: 'Yuvan Shankar — 3D Artist',
-    description: '3D Artist specializing in hard-surface modeling, vehicles, and game-ready assets.',
+    description: '3D Artist specializing in hard-surface modeling, Environment-ARTIST, and game-ready assets.',
     language: 'en',
   },
   theme: {
@@ -46,7 +46,7 @@ export default {
     padding: '1.75rem',
     border: { enabled: true, color: '#ffffff20', width: 1 },
     copyright: text('© {year} Yuvan Shankar. All rights reserved.', { fontSize: '0.875rem', color: '#d4d7dd' }),
-    note: text('3D Hard-Surface & Vehicle Modeling Portfolio', { fontSize: '0.875rem', color: '#d4d7dd' }),
+    note: text('3D Hard-Surface & Environment-ARTIST Portfolio', { fontSize: '0.875rem', color: '#d4d7dd' }),
     backToTop: { ...text('Back to top', { ...label, color: '#ffffff' }), enabled: true },
   },
 };
