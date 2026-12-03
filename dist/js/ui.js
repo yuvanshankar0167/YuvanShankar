@@ -67,6 +67,7 @@ const paths = {
   expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   sketchfab: '<path d="M12 2.8 4 7.4v9.2l8 4.6 8-4.6V7.4L12 2.8Zm0 2.3 5.8 3.3L12 11.7 6.2 8.4 12 5.1Zm-6 5 5.1 2.9v5.9L6 16v-5.9Zm12 0V16l-5.1 2.9V13l5.1-2.9Z"/>',
   external: '<path d="M14 5h5v5M10 14 19 5M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>',
 };
 
 export function icon(name, size = 20, color = 'currentColor') {

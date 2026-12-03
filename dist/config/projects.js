@@ -5,8 +5,8 @@ export default {
   minHeight: 'auto',
   surface: surface({ background: ['#2f3136'] }),
   eyebrow: text('01 / SELECTED WORK', { ...label, color: '#d4d7dd' }),
-  title: text('3D Vehicles & Hard-Surface.', { ...heading, fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)', color: '#ffffff' }),
-  description: text('Select any project to view the 3D model on Sketchfab, inspect full-resolution studio renders, and read the asset breakdown.', { color: '#e2e5ea' }),
+  title: text('3D Vehicles & Environment Props.', { ...heading, fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)', color: '#ffffff' }),
+  description: text('Select any project to view the 3D model on Sketchfab or video showcase, inspect full-resolution studio renders, and read the asset breakdown.', { color: '#e2e5ea' }),
   grid: {
     enabled: true,
     columns: 2,
@@ -40,6 +40,7 @@ export default {
     checkbox: { enabled: false, size: 16, accentColor: '#ffffff', background: '#2a2c31', borderColor: '#a2a7b0', borderWidth: 1, borderRadius: 3, checkColor: '#26282c' },
     count: { ...text('', { fontSize: '0.85rem', color: '#d4d7dd' }), enabled: true },
     categories: [
+      { enabled: true, id: 'environment-props', label: text('Environment Props') },
       { enabled: true, id: 'vehicles', label: text('Vehicles') },
       { enabled: true, id: 'motorsport', label: text('Motorsport') },
       { enabled: true, id: 'custom', label: text('Custom & Concept') },

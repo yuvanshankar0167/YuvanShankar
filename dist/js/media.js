@@ -110,38 +110,217 @@ export function renderSketchfab(parent, item, c) {
   }
 }
 
-export function renderVideo(parent, item, c) {
-  const id = youtubeId(item.url || item.src);
-  if (!id) { words(c.error, 'p', parent, 'viewer-error'); return; }
-  const holder = el('div', 'youtube-holder', parent);
-  css(holder, { 'aspect-ratio': c.aspectRatio, background: c.backgroundColor, border: `${c.borderWidth}px solid ${c.borderColor}`, 'border-radius': `${c.borderRadius}px` });
-  let loaded = false;
-  function load(autoplay) {
-    if (loaded) return;
-    loaded = true;
-    holder.replaceChildren();
-    const frame = el('iframe', 'youtube-frame', holder);
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(c.player)) if (value != null) params.set(key, String(value));
-    params.set('autoplay', autoplay ? '1' : '0');
-    if (Number(c.player.loop) === 1) params.set('playlist', id);
-    frame.src = `https://${c.privacyEnhanced ? 'www.youtube-nocookie.com' : 'www.youtube.com'}/embed/${id}?${params}`;
-    frame.title = item.title?.text || 'YouTube video';
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+export function vimeoId(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+    if (host !== 'vimeo.com' && host !== 'player.vimeo.com') return null;
+    const match = url.pathname.match(/(?:video\/)?(\d{6,12})(?:\/|$)/);
+    return match ? match[1] : null;
+  } catch {
+    return null;
   }
-  if (c.clickToLoad && on(c.button)) {
-    const poster = el('img', 'video-poster', holder);
-    prepareImage(poster, item.poster || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
-    poster.alt = '';
-    const play = el('button', 'button video-play', holder);
-    play.type = 'button'; play.setAttribute('aria-label', `${c.play.text || 'Play video'}: ${item.title?.text || 'YouTube video'}`);
-    words(c.play, 'span', play); buttonStyle(play, c.button);
-    play.addEventListener('click', () => load(true));
-  } else nearViewport(holder, () => load(false));
-  const link = words(c.watch, 'a', parent, 'video-watch');
-  if (link) { link.href = `https://www.youtube.com/watch?v=${id}`; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+}
+
+export function isDirectVideo(value) {
+  return /\.(?:mp4|webm|mov|m4v|mkv)(?:[?#]|$)/i.test(String(value || '').trim());
+}
+
+function videoMimeType(path) {
+  const clean = String(path || '').split(/[?#]/)[0].toLowerCase();
+  if (clean.endsWith('.mp4') || clean.endsWith('.m4v')) return 'video/mp4';
+  if (clean.endsWith('.webm')) return 'video/webm';
+  if (clean.endsWith('.mov')) return 'video/quicktime';
+  return '';
+}
+
+export function renderVideo(parent, item, c) {
+  const rawLink = String(item.url || item.src || '').trim();
+  const ytId = youtubeId(rawLink);
+  const vmId = vimeoId(rawLink);
+
+  const card = el('div', 'model-viewer video-card', parent);
+  css(card, {
+    background: c.backgroundColor,
+    border: `${c.borderWidth}px solid ${c.borderColor}`,
+    'border-radius': `${c.borderRadius}px`,
+  });
+
+  if (ytId) {
+    const holder = el('div', 'youtube-holder', card);
+    css(holder, { 'aspect-ratio': c.aspectRatio, background: c.backgroundColor });
+    let loaded = false;
+    function load(autoplay) {
+      if (loaded) return;
+      loaded = true;
+      holder.replaceChildren();
+      const frame = el('iframe', 'youtube-frame', holder);
+      const params = new URLSearchParams();
+      for (const [key, value] of Object.entries(c.player)) if (value != null) params.set(key, String(value));
+      params.set('autoplay', autoplay ? '1' : '0');
+      if (Number(c.player.loop) === 1) params.set('playlist', ytId);
+      frame.src = `https://${c.privacyEnhanced ? 'www.youtube-nocookie.com' : 'www.youtube.com'}/embed/${ytId}?${params}`;
+      frame.title = item.title?.text || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    if (c.clickToLoad && on(c.button)) {
+      const poster = el('img', 'video-poster', holder);
+      prepareImage(poster, item.poster || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`);
+      poster.alt = '';
+      const play = el('button', 'button video-play', holder);
+      play.type = 'button';
+      play.setAttribute('aria-label', `${c.play.text || 'Play video'}: ${item.title?.text || 'YouTube video'}`);
+      play.append(icon('play', 16));
+      words(c.play, 'span', play);
+      buttonStyle(play, c.button);
+      play.addEventListener('click', () => load(true));
+    } else {
+      nearViewport(holder, () => load(false));
+    }
+
+    const bar = el('div', 'viewer-toolbar', card);
+    const hint = el('span', 'viewer-controls-hint', bar);
+    hint.textContent = 'Video showcase · Click play to stream embedded video';
+    const openLink = el('a', 'viewer-btn sketchfab-link-btn', bar);
+    openLink.href = `https://www.youtube.com/watch?v=${ytId}`;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.append(icon('play', 14));
+    const txt = el('span', '', openLink);
+    txt.textContent = c.watch?.text || 'Watch on YouTube';
+    openLink.append(icon('external', 14));
+    return;
+  }
+
+  if (vmId) {
+    const holder = el('div', 'youtube-holder', card);
+    css(holder, { 'aspect-ratio': c.aspectRatio, background: c.backgroundColor });
+    const frame = el('iframe', 'youtube-frame', holder);
+    frame.src = `https://player.vimeo.com/video/${vmId}?dnt=1`;
+    frame.title = item.title?.text || 'Vimeo video';
+    frame.loading = 'lazy';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+
+    const bar = el('div', 'viewer-toolbar', card);
+    const hint = el('span', 'viewer-controls-hint', bar);
+    hint.textContent = 'Video showcase hosted on Vimeo';
+    const openLink = el('a', 'viewer-btn sketchfab-link-btn', bar);
+    openLink.href = rawLink;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.append(icon('play', 14));
+    const txt = el('span', '', openLink);
+    txt.textContent = 'Watch on Vimeo';
+    openLink.append(icon('external', 14));
+    return;
+  }
+
+  if (rawLink && isDirectVideo(rawLink)) {
+    const holder = el('div', 'youtube-holder', card);
+    css(holder, { 'aspect-ratio': c.aspectRatio, background: c.backgroundColor });
+    const video = el('video', 'video-native', holder);
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.loop = Boolean(item.loop);
+    video.muted = Boolean(item.muted || item.autoplay);
+    if (video.muted) video.setAttribute('muted', '');
+    video.preload = 'auto';
+    if (item.poster) video.poster = item.poster;
+
+    const sources = [rawLink, item.fallbackUrl].filter(Boolean);
+    for (const srcUrl of sources) {
+      const s = el('source', '', video);
+      s.src = srcUrl;
+      const mime = videoMimeType(srcUrl);
+      if (mime) s.type = mime;
+    }
+    video.load();
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (item.autoplay && !reducedMotion && !saveBandwidth()) {
+      video.autoplay = true;
+      nearViewport(holder, () => {
+        video.play().catch(() => {});
+      });
+    }
+
+    const bar = el('div', 'viewer-toolbar', card);
+    const hint = el('span', 'viewer-controls-hint', bar);
+    hint.textContent = item.loop
+      ? '360° turntable video (H.264 MP4) · Looping playback · Use controls to pause, scrub, or expand fullscreen'
+      : 'Video showcase · Use player controls for playback and fullscreen';
+
+    const btnGroup = el('div', 'viewer-buttons', bar);
+
+    const fsBtn = el('button', 'viewer-btn', btnGroup);
+    fsBtn.type = 'button';
+    fsBtn.append(icon('expand', 14));
+    const fsTxt = el('span', '', fsBtn);
+    fsTxt.textContent = 'Fullscreen';
+    fsBtn.addEventListener('click', () => {
+      if (video.paused) video.play().catch(() => {});
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+
+    const openLink = el('a', 'viewer-btn sketchfab-link-btn', btnGroup);
+    openLink.href = rawLink;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.append(icon('play', 14));
+    const txt = el('span', '', openLink);
+    txt.textContent = 'Open Full Video';
+    openLink.append(icon('external', 14));
+
+    if (item.externalUrl && /^https?:\/\//i.test(item.externalUrl)) {
+      const extLink = el('a', 'viewer-btn', btnGroup);
+      extLink.href = item.externalUrl;
+      extLink.target = '_blank';
+      extLink.rel = 'noopener noreferrer';
+      const extTxt = el('span', '', extLink);
+      extTxt.textContent = youtubeId(item.externalUrl) ? 'Watch on YouTube' : 'External Video Link';
+      extLink.append(icon('external', 14));
+    }
+    return;
+  }
+
+  const isExternalUrl = /^https?:\/\//i.test(rawLink);
+  const box = el('div', 'sketchfab-placeholder video-placeholder', card);
+  if (item.poster) {
+    const bg = el('img', 'video-placeholder-bg', box);
+    prepareImage(bg, item.poster);
+    bg.alt = '';
+  }
+  const inner = el('div', 'video-placeholder-content', box);
+  const badgeIcon = el('span', 'sketchfab-placeholder-icon', inner);
+  badgeIcon.append(icon('play', 30));
+
+  if (isExternalUrl) {
+    const heading = el('p', 'sketchfab-placeholder-title', inner);
+    heading.textContent = item.title?.text || 'Watch Video Showcase';
+    const sub = el('p', 'sketchfab-placeholder-desc', inner);
+    sub.textContent = 'Open the video showcase to inspect the 3D prop turntable, silhouette reads, and weathered PBR materials in motion.';
+    const btn = el('a', 'sketchfab-cta-btn', inner);
+    btn.href = rawLink;
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+    btn.append(icon('play', 15));
+    const lbl = el('span', '', btn);
+    lbl.textContent = 'Watch Video Showcase';
+    btn.append(icon('external', 15));
+  } else {
+    const heading = el('p', 'sketchfab-placeholder-title', inner);
+    heading.textContent = 'Video Showcase Link Ready';
+    const sub = el('p', 'sketchfab-placeholder-desc', inner);
+    sub.textContent = `Paste your YouTube, Vimeo, Google Drive, ArtStation, or .mp4/.webm video link in dist/config/project-data.js (inside "${item.id}" → url: '...') to display the embedded video player here.`;
+  }
 }
 
 export function renderMarmoset(parent, item, c) {

@@ -2,7 +2,7 @@ import { readdir, access, readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { youtubeId, sketchfabId } from '../dist/js/media.js';
+import { youtubeId, vimeoId, isDirectVideo, sketchfabId } from '../dist/js/media.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -18,7 +18,8 @@ async function walk(value, path = '') {
   if (!value || typeof value !== 'object' || value.enabled === false) return;
   if (Array.isArray(value)) { await Promise.all(value.map((v, i) => walk(v, `${path}[${i}]`))); return; }
   for (const [key, item] of Object.entries(value)) {
-    if (['src', 'heroImage'].includes(key)) await asset(item, `${path}.${key}`);
+    if (['src', 'heroImage', 'poster', 'fallbackUrl'].includes(key)) await asset(item, `${path}.${key}`);
+    if (key === 'url' && typeof item === 'string' && item.startsWith('assets/')) await asset(item, `${path}.${key}`);
     if (key === 'href' && typeof item === 'string' && item.startsWith('assets/')) await asset(item, `${path}.${key}`);
     if (typeof item === 'object') await walk(item, `${path}.${key}`);
   }
@@ -55,7 +56,8 @@ for (const project of projects.filter(p => p.enabled !== false)) {
     if (!['image', 'model', 'video', 'sketchfab', 'text'].includes(media.type)) errors.push(`${project.id}/${media.id}: unknown media type ${media.type}`);
     if (media.type === 'model' && !media.src) warnings.push(`${project.id}/${media.id}: add your Marmoset .mview file to src; the model slot is not configured yet.`);
     if (media.type === 'model' && media.src && !/\.(?:mview|fbx)(?:[?#]|$)/i.test(media.src)) errors.push(`${project.id}/${media.id}: model media requires a .fbx or Marmoset .mview file.`);
-    if (media.type === 'video' && !youtubeId(media.url || media.src)) errors.push(`${project.id}/${media.id}: video media needs a valid YouTube URL or video ID.`);
+    if (media.type === 'video' && !(media.url || media.src)) warnings.push(`${project.id}/${media.id}: add your video link in url to enable the video showcase.`);
+    if (media.type === 'video' && (media.url || media.src) && !youtubeId(media.url || media.src) && !vimeoId(media.url || media.src) && !isDirectVideo(media.url || media.src) && !/^https?:\/\//i.test(media.url || media.src)) errors.push(`${project.id}/${media.id}: video media needs a valid YouTube, Vimeo, HTTPS link, or .mp4/.webm path.`);
     if (media.type === 'sketchfab' && !media.url && !media.modelId) warnings.push(`${project.id}/${media.id}: add your Sketchfab model link in url to enable the live 3D embed.`);
     if (media.type === 'sketchfab' && (media.url || media.modelId) && !sketchfabId(media.url || media.modelId) && !/^https?:\/\/(?:www\.)?(?:sketchfab\.com|skfb\.ly)\//i.test(media.url || '')) errors.push(`${project.id}/${media.id}: Sketchfab item needs a valid Sketchfab URL or 32-character model ID.`);
   }

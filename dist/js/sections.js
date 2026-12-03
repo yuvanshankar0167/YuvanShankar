@@ -101,6 +101,10 @@ export function renderProjects(main) {
   words(c.description, 'p', heading);
 
   const selected = new Set();
+  const initialCategory = new URLSearchParams(location.search).get('category');
+  if (initialCategory && c.filter?.categories?.some(cat => on(cat) && cat.id === initialCategory)) {
+    selected.add(initialCategory);
+  }
   const available = data.filter(on);
   let inputs = [];
   const countNodes = [];
@@ -129,7 +133,7 @@ export function renderProjects(main) {
       const btn = el('button', 'filter-pill', pillsWrap);
       btn.type = 'button';
       btn.dataset.category = category.id;
-      btn.setAttribute('aria-pressed', category.id === 'all' ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', String(category.id === 'all' ? selected.size === 0 : selected.has(category.id)));
       words(category.label, 'span', btn);
       btn.addEventListener('click', () => {
         // Single-select tab behavior: highlight only one active category tab at a time
