@@ -440,7 +440,7 @@ export default [
         category: 'video-showcase',
         url: 'assets/videos/industrial-electrical-boxes/turntable.mp4',
         fallbackUrl: 'assets/videos/industrial-electrical-boxes/turntable.webm',
-        externalUrl: 'https://www.youtube.com/watch?v=h21f5q-2Nvw',
+        externalUrl: 'https://youtu.be/h21f5q-2Nvw',
         poster: 'assets/images/industrial-electrical-boxes/box-t-2.jpg',
         autoplay: true,
         loop: true,
